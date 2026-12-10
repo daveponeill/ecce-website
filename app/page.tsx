@@ -112,8 +112,8 @@ export default function Home() {
           <SectionLabel>The team</SectionLabel>
           <h2 className="section-h">Who we are</h2>
           <p className="section-lede">
-            A small, collaborative group drawing on engineering, science education
-            research, and twenty years of high school physics teaching.
+            A small, collaborative group drawing on engineering and science
+            education research.
           </p>
           <div className="people-grid">
             <PeoplePreviewCard
