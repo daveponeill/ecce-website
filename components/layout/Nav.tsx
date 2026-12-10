@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from '@/components/primitives/SiteImage'
 import { usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: '/research', label: 'RESEARCH' },
   { href: '/people', label: 'PEOPLE' },
   { href: '/publications', label: 'PUBLICATIONS' },
+  { href: '/news', label: 'NEWS' },
   { href: '/contact', label: 'CONTACT' },
 ]
 

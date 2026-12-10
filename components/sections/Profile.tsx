@@ -1,6 +1,10 @@
-import Image from 'next/image'
+import Image from '@/components/primitives/SiteImage'
 import Link from 'next/link'
 import SocialIcon from '@/components/primitives/SocialIcon'
+
+function initials(name: string) {
+  return name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
+}
 
 interface ProfileProps {
   name: string
@@ -9,7 +13,7 @@ interface ProfileProps {
   role: string
   affiliation: string
   bio: React.ReactNode
-  imageSrc: string
+  imageSrc?: string
   linkedin?: string
   scholar?: string
   publicationsHref?: string
@@ -23,7 +27,11 @@ export default function Profile({
   return (
     <div className="profile">
       <div className="profile-avatar">
-        <Image src={imageSrc} alt={name} width={140} height={140} style={{ objectFit: 'cover' }} />
+        {imageSrc ? (
+          <Image src={imageSrc} alt={name} width={140} height={140} style={{ objectFit: 'cover' }} />
+        ) : (
+          <span className="avatar-initials" aria-hidden="true">{initials(name)}</span>
+        )}
       </div>
       <div className="profile-body">
         <h3>

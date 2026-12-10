@@ -7,6 +7,41 @@ export const metadata: Metadata = { title: 'Publications — ECCE' }
 
 const engineeringEducationPubs: PublicationItemProps[] = [
   {
+    id: 'cisneros-oneill-2027-asee-examiners',
+    authors: 'Cisneros, E. and <strong>O\'Neill, D.P.</strong>',
+    title: 'Engineering Faculty\'s Categories of Examiners and Accounts of Variability in PhD Qualifying Exams.',
+    venue: '134th ASEE Annual Conference, Toronto [under review]',
+    year: 2027,
+  },
+  {
+    id: 'denzler-hao-manion-hisey-oneill-2027-ai-help-seeking',
+    authors: 'Denzler, J., Hao, X., Manion, K., Hisey, C., and <strong>O\'Neill, D.P.</strong>',
+    title: 'WIP: The Professor or \'Chat\'? How Biomedical Engineering Students Seek Academic Help When AI is Always Available.',
+    venue: '134th ASEE Annual Conference, Toronto [under review]',
+    year: 2027,
+  },
+  {
+    id: 'oneill-mikhelson-2027-validity-conversational-assessment',
+    authors: '<strong>O\'Neill, D.P.</strong> and Mikhelson, I.',
+    title: 'Validity Evidence for an AI-Conducted Conversational Assessment: Bloom\'s-Aligned Questioning and SOLO-Based Evaluation Across Four Engineering Domains.',
+    venue: '134th ASEE Annual Conference, Toronto [under review]',
+    year: 2027,
+  },
+  {
+    id: 'oneill-mikhelson-2027-blooms-distributions',
+    authors: '<strong>O\'Neill, D.P.</strong> and Mikhelson, I.',
+    title: 'A Comparison of Bloom\'s Taxonomy Distributions for an AI-Conducted Conversational Exam and a Written Exam on Fluid Mechanics.',
+    venue: '134th ASEE Annual Conference, Toronto [under review]',
+    year: 2027,
+  },
+  {
+    id: 'mikhelson-oneill-2027-oral-defenses',
+    authors: 'Mikhelson, I. and <strong>O\'Neill, D.P.</strong>',
+    title: 'AI-Conducted Oral Defenses of AI-Permitted Projects.',
+    venue: '134th ASEE Annual Conference, Toronto [under review]',
+    year: 2027,
+  },
+  {
     id: 'tabora-manion-oneill-2026-perma-v',
     authors: 'Tabora, J., Manion, K., and <strong>O\'Neill, D.P.</strong>',
     title: 'Reliability of PERMA-V(N): A Qualitative Coding Framework for Capturing Well-being Dimensions in Engineering Doctoral Students.',
@@ -157,7 +192,7 @@ const otherPubs: PublicationItemProps[] = [
   {
     authors: '<strong>O\'Neill, D.P.</strong>*, Ciaffoni, L.*, Couper, J., Ritchie, G.A.D., Hancock, G., and Robbins, P.A.',
     title: 'In-airway molecular flow sensing: A new technology for continuous, non-invasive monitoring of oxygen consumption in critical care. (*equal contribution)',
-    venue: 'Science Translational Medicine, 2(8): e1600560',
+    venue: 'Science Advances, 2(8): e1600560',
     year: 2016,
   },
   {
@@ -167,7 +202,13 @@ const otherPubs: PublicationItemProps[] = [
     year: 2015,
   },
   {
-    authors: 'Orlowski, P., <strong>O\'Neill, D.</strong>, Grau, G., Ventikos, V., and Payne, S.',
+    authors: 'Kainz, B., Voglreiter, P., Sereinigg, M., Wiederstein-Grasser, I., Mayrhauser, U., Koestenbauer, S., Pollari, M., Khlebnikov, R., Seise, M., Alhonnoro, T., Hämé, Y., Seider, D., Flanagan, R., Bost, C., Muehl, J., <strong>O\'Neill, D.P.</strong>, Peng, T., Payne, S.J., Rueckert, D., Schmalstieg, D., Moche, M., Kolesnik, M., Stiegler, P., and Portugaller, H.',
+    title: 'High-resolution contrast enhanced multi-phase hepatic computed tomography data from a porcine Radio-Frequency Ablation study.',
+    venue: '2014 IEEE 11th International Symposium on Biomedical Imaging (ISBI), Beijing, China, pp. 81–84',
+    year: 2014,
+  },
+  {
+    authors: 'Orlowski, P., <strong>O\'Neill, D.</strong>, Grau, G., Ventikos, Y., and Payne, S.',
     title: 'Modelling of the physiological response of the brain to ischaemic stroke.',
     venue: 'Interface Focus, 3: 20120079',
     year: 2013,
@@ -179,7 +220,7 @@ const otherPubs: PublicationItemProps[] = [
     year: 2011,
   },
   {
-    authors: 'Payne, S.J., Flanagan, R., Pollari, M., Alhonnoro, A., Bost, C., <strong>O\'Neill, D.P.</strong>, Peng, T., and Stiegler, P.',
+    authors: 'Payne, S.J., Flanagan, R., Pollari, M., Alhonnoro, T., Bost, C., <strong>O\'Neill, D.P.</strong>, Peng, T., and Stiegler, P.',
     title: 'Image-based multi-scale physiological planning for ablation cancer treatment.',
     venue: 'Philosophical Transactions of the Royal Society A, 369: 4233–4254',
     year: 2011,
@@ -191,10 +232,46 @@ const otherPubs: PublicationItemProps[] = [
     year: 2011,
   },
   {
+    authors: '<strong>O\'Neill, D.P.</strong>, Peng, T., and Payne, S.J.',
+    title: 'The Response of Hepatocyte Cell Volume to Hyperthermia and its Role in Oedema.',
+    venue: 'Proceedings of 33rd IEEE EMBS Conference, Boston, USA',
+    year: 2011,
+  },
+  {
+    authors: 'Peng, T., <strong>O\'Neill, D.P.</strong>, and Payne, S.J.',
+    title: 'Mathematical Study of the Effects of Different Intrahepatic Cooling on Thermal Ablation Zones.',
+    venue: 'Proceedings of 33rd IEEE EMBS Conference, Boston, USA',
+    year: 2011,
+  },
+  {
     authors: 'Payne, S.J., Peng, T., and <strong>O\'Neill, D.P.</strong>',
     title: 'Mathematical modelling of thermal ablation.',
     venue: 'Critical Reviews in Biomedical Engineering, 38: 21–30',
     year: 2010,
+  },
+  {
+    authors: '<strong>O\'Neill, D.P.</strong>, Peng, T., and Payne, S.J.',
+    title: 'Comparison of Two Mathematical Models for Hyperthermic Cell Death.',
+    venue: 'IFMBE Proceedings, Volume 31, 6th World Congress of Biomechanics (WCB 2010), Singapore, Part 2, pp. 748–751',
+    year: 2010,
+  },
+  {
+    authors: 'Peng, T., <strong>O\'Neill, D.P.</strong>, and Payne, S.J.',
+    title: 'Mathematical Modeling of Directional Effects of Perfusion on Liver Tissue Temperature of Radio Frequency Ablation.',
+    venue: 'IFMBE Proceedings, Volume 31, 6th World Congress of Biomechanics (WCB 2010), Singapore, Part 2, pp. 740–743',
+    year: 2010,
+  },
+  {
+    authors: '<strong>O\'Neill, D.P.</strong>, Peng, T., and Payne, S.J.',
+    title: 'A two-equation coupled system model for determination of liver tissue temperature during Radio Frequency Ablation.',
+    venue: 'Proceedings of 31st IEEE EMBS Conference, Minneapolis, USA',
+    year: 2009,
+  },
+  {
+    authors: 'Peng, T., <strong>O\'Neill, D.P.</strong>, and Payne, S.J.',
+    title: '1-D steady state analysis of a two-equation coupled system for determination of tissue temperature in liver during Radio Frequency Ablation.',
+    venue: 'Proceedings of 31st IEEE EMBS Conference, Minneapolis, USA',
+    year: 2009,
   },
 ]
 

@@ -118,15 +118,14 @@ export default function Home() {
           <div className="people-grid">
             <PeoplePreviewCard
               name="David O'Neill"
-              role="Professor of Instruction · Principal Investigator"
+              role="Distinguished Professor of Instruction · Principal Investigator"
               imageSrc="/images/headshots/david-oneill.jpg"
               href="/people#dave"
             />
             <PeoplePreviewCard
-              name="Johan Tabora"
-              role="Postdoctoral Research Fellow"
-              imageSrc="/images/headshots/johan-tabora.png"
-              href="/people#johan"
+              name="Delan Hao"
+              role="PhD Candidate"
+              href="/people#delan"
             />
             <PeoplePreviewCard
               name="Kate Manion"

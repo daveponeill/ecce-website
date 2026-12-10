@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Image from '@/components/primitives/SiteImage'
 import Link from 'next/link'
 
 interface CollaboratorItemProps {

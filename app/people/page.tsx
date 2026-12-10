@@ -24,7 +24,7 @@ export default function PeoplePage() {
               name="David O'Neill"
               credentials="M.Eng., D.Phil."
               pronouns="(he/him)"
-              role="Professor of Instruction · Michael Jaharis Director of Experiential Learning"
+              role="Charles Deering McCormick Distinguished Professor of Instruction (2026–2029) · Michael Jaharis Director of Experiential Learning"
               affiliation="Department of Biomedical Engineering, McCormick School of Engineering, Northwestern University"
               imageSrc="/images/headshots/david-oneill.jpg"
               nameHref="https://www.mccormick.northwestern.edu/research-faculty/directory/profiles/oneill-david.html"
@@ -40,28 +40,17 @@ export default function PeoplePage() {
             />
           </div>
 
-          {/* Postdoctoral Fellow */}
-          <div className="people-tier" id="johan">
-            <SectionLabel>Postdoctoral Fellow</SectionLabel>
+          {/* Graduate Researchers */}
+          <div className="people-tier" id="delan">
+            <SectionLabel>Graduate Researchers</SectionLabel>
             <Profile
-              name="Johan Tabora"
-              credentials="Ph.D."
-              pronouns="(he/him)"
-              role="Postdoctoral Research Fellow"
-              affiliation="Dept. BME, McCormick School of Engineering, Northwestern University"
-              imageSrc="/images/headshots/johan-tabora.png"
-              linkedin="https://www.linkedin.com/in/jntabora/"
+              name="Delan Hao"
+              credentials=""
+              role="PhD Candidate, Biomedical Engineering"
+              affiliation="McCormick School of Engineering, Northwestern University"
               bio={
                 <>
-                  <p>Research interests: the intersection of race, power, and STEM education; experiences of underrepresented Asian American populations in STEM.</p>
-                  <p>Ph.D. Science Education, Dept. Curriculum &amp; Instruction, University of Illinois Chicago. Ed.M. and M.S. Teacher Education, Harvard Graduate School of Education. B.S. Aerospace Engineering, Florida Institute of Technology. Before Johan&apos;s postdoc, Johan taught high school physics for 20 years in Chicago Public Schools.</p>
-                  <p>At ECCE, Johan leads the longitudinal study of BME doctoral students&apos; wellbeing and identity development through qualifying examinations.</p>
-                  <p>Selected publications:</p>
-                  <ul>
-                    <li><Link href="/publications#tabora-manion-oneill-2026-perma-v">Reliability of PERMA-V(N) (ASEE 2026)</Link></li>
-                    <li><Link href="/publications#tabora-manion-oneill-2026-wellbeing-identity">Similar on Paper, Different in Practice (ASEE 2026)</Link></li>
-                    <li><Link href="/publications#tabora-oneill-2025-asee-wip">Exploring Qualifying Exam Experiences (ASEE 2025)</Link></li>
-                  </ul>
+                  <p>Delan is a PhD candidate in Biomedical Engineering at Northwestern University and a member of the ECCE group. More details to come.</p>
                 </>
               }
             />
@@ -137,6 +126,22 @@ export default function PeoplePage() {
           {/* Past Members */}
           <div className="people-tier">
             <SectionLabel>Past Members</SectionLabel>
+            <PastMember
+              id="johan"
+              name="Johan Tabora — Postdoctoral Research Fellow"
+              imageSrc="/images/headshots/johan-tabora.png"
+              description={
+                <>
+                  <p>Led the longitudinal study of BME doctoral students&apos; wellbeing and identity development through qualifying examinations. Research interests: the intersection of race, power, and STEM education; experiences of underrepresented Asian American populations in STEM.</p>
+                  <ul>
+                    <li><Link href="/publications#tabora-manion-oneill-2026-perma-v">Reliability of PERMA-V(N) (ASEE 2026)</Link></li>
+                    <li><Link href="/publications#tabora-manion-oneill-2026-wellbeing-identity">Similar on Paper, Different in Practice (ASEE 2026)</Link></li>
+                    <li><Link href="/publications#tabora-oneill-2025-asee-wip">Exploring Qualifying Exam Experiences (ASEE 2025)</Link></li>
+                  </ul>
+                  <SocialIcon type="linkedin" href="https://www.linkedin.com/in/jntabora/" />
+                </>
+              }
+            />
             <PastMember
               name="Emily Schafer — Searle Teaching-as-Research Scholar (PhD candidate), 2020–2024"
               imageSrc="/images/headshots/emily-schafer.png"

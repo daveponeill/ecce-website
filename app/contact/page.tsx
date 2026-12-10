@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image from '@/components/primitives/SiteImage'
 import PageHeader from '@/components/sections/PageHeader'
 
 export const metadata: Metadata = { title: 'Contact — ECCE' }
@@ -23,7 +23,7 @@ export default function ContactPage() {
             <div className="profile-body">
               <h3>David O&apos;Neill</h3>
               <p className="profile-role">
-                Professor of Instruction<br />
+                Charles Deering McCormick Distinguished Professor of Instruction<br />
                 Michael Jaharis Director of Experiential Learning<br />
                 Associate Director, Northwestern Center for Engineering Education Research (NCEER)
               </p>

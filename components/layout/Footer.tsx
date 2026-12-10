@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import Image from '@/components/primitives/SiteImage'
 
 export default function Footer() {
   return (
@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="footer-grid">
         <div className="footer-brand">
           <Image
-            src="/images/LogoWide_Words.png"
+            src="/images/LogoWide_Words_Transparent.png"
             alt="ECCE"
             width={90}
             height={28}
@@ -30,6 +30,7 @@ export default function Footer() {
             <li><Link href="/research">Research</Link></li>
             <li><Link href="/people">People</Link></li>
             <li><Link href="/publications">Publications</Link></li>
+            <li><Link href="/news">News</Link></li>
             <li><Link href="/contact">Contact</Link></li>
           </ul>
         </nav>
