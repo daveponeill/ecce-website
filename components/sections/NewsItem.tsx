@@ -8,7 +8,7 @@ export default function NewsItem({ entry }: { entry: NewsEntry }) {
     <article className="news-item" id={entry.id}>
       <p className="news-meta">
         <span className="news-kind">{entry.kind}</span>
-        <time dateTime={entry.date}>{formatDate(entry.date)}</time>
+        <time dateTime={entry.date}>{entry.dateLabel ?? formatDate(entry.date)}</time>
       </p>
       <h2>{entry.title}</h2>
       <p>{entry.summary}</p>

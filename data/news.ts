@@ -6,7 +6,8 @@ export interface NewsLink {
 
 export interface NewsEntry {
   id: string
-  date: string        // ISO yyyy-mm-dd; used for sorting and display
+  date: string        // ISO yyyy-mm-dd; used for sorting (and display unless dateLabel is set)
+  dateLabel?: string  // for imprecise dates, e.g. 'Fall 2026' or 'September 2024'
   kind: 'Award' | 'Press' | 'Group'
   title: string
   summary: string
@@ -37,6 +38,62 @@ export const news: NewsEntry[] = [
         label: 'McCormick News',
         title: 'Bain, O’Neill, and Vijayaraghavan Honored with 2026 University Teaching Awards',
         href: 'https://www.mccormick.northwestern.edu/news/articles/2026/05/bain-oneill-and-vijayaraghavan-honored-with-2026-university-teaching-awards/',
+      },
+    ],
+  },
+  {
+    id: 'socratic-testing-ai-2026',
+    date: '2026-09-01',
+    dateLabel: 'Fall 2026',
+    kind: 'Press',
+    title: 'Piloting an AI-conducted \u201CSocratic\u201D exam in Fluid Mechanics',
+    summary:
+      'McCormick magazine profiles an AI-run conversational exam developed at Northwestern by Ilya Mikhelson. David O\u2019Neill piloted it as an optional midterm in his spring 2026 Fluid Mechanics course (66 students), hand-graded the transcripts, and is part of the research team refining the tool.',
+    links: [
+      {
+        label: 'McCormick Magazine, Fall 2026',
+        title: 'Socratic Testing Enabled by AI',
+        href: 'https://www.mccormick.northwestern.edu/magazine/fall-2026/socratic-testing-enabled-by-ai/',
+      },
+    ],
+  },
+  {
+    id: 'cole-higgins-award-2024',
+    date: '2024-09-01',
+    dateLabel: 'September 2024',
+    kind: 'Award',
+    title: 'David O\u2019Neill receives a 2024 Cole-Higgins Award for Excellence in Teaching',
+    summary:
+      'McCormick recognized David O\u2019Neill as one of five 2024 Cole-Higgins Award winners, honoring his work across the biomedical engineering curriculum and his mentoring of senior capstone design teams.',
+    quote: {
+      text: 'extraordinary impact on student learning and professional development across the biomedical engineering curriculum',
+      attribution: 'Award citation',
+    },
+    links: [
+      {
+        label: 'McCormick News',
+        title: 'Northwestern Engineering Names Winners of 2024 Cole-Higgins Awards',
+        href: 'https://www.mccormick.northwestern.edu/news/articles/2024/09/northwestern-engineering-names-winners-of-2024-cole-higgins-awards/',
+      },
+    ],
+  },
+  {
+    id: 'rising-to-the-challenge-2020',
+    date: '2020-03-01',
+    dateLabel: 'Spring 2020',
+    kind: 'Press',
+    title: 'Rebuilding the BME lab experience for remote learning',
+    summary:
+      'In McCormick magazine\u2019s roundup of the school\u2019s pandemic response, David O\u2019Neill describes how BME\u2019s hands-on experimental lab courses were rebuilt for remote learning after campus labs closed, including work with Matthew Tresch and Casey Ankeny.',
+    quote: {
+      text: 'We quickly realized that none of our planned experiments would be possible',
+      attribution: 'David O\u2019Neill',
+    },
+    links: [
+      {
+        label: 'McCormick Magazine, Spring 2020',
+        title: 'Rising to the Challenge',
+        href: 'https://www.mccormick.northwestern.edu/magazine/spring-2020/rising-to-the-challenge.html',
       },
     ],
   },
