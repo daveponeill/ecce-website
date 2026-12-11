@@ -18,6 +18,25 @@ export interface NewsEntry {
 // Add new entries anywhere in the array — the page sorts newest-first.
 export const news: NewsEntry[] = [
   {
+    id: 'debut-kidney-prize-2026',
+    date: '2026-10-22',
+    kind: 'Press',
+    title: 'Capstone team wins national prize for ICU hydration-monitoring device',
+    summary:
+      'A four-person BME capstone team, guided by David O\u2019Neill, won the $15,000 Kidney Technology Development Prize in the 2026\u201327 DEBUT Challenge, run by NIBIB and VentureWell. Their device, UroSense, sits between a Foley catheter and its collection bag and uses infrared sensors to track urine output and concentration in ICU patients.',
+    quote: {
+      text: 'It wasn\u2019t just research for research\u2019s sake',
+      attribution: 'David O\u2019Neill',
+    },
+    links: [
+      {
+        label: 'McCormick News',
+        title: 'Student Team Wins National Prize for ICU Hydration Monitoring Device',
+        href: 'https://www.mccormick.northwestern.edu/news/articles/2026/10/student-team-wins-national-prize-for-icu-hydration-monitoring-device/',
+      },
+    ],
+  },
+  {
     id: 'university-teaching-award-2026',
     date: '2026-04-30',
     kind: 'Award',
