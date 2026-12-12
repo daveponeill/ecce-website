@@ -51,6 +51,10 @@ export default function PeoplePage() {
               bio={
                 <>
                   <p>Delan is a PhD candidate in Biomedical Engineering at Northwestern University and a member of the ECCE group. More details to come.</p>
+                  <p>Selected publications:</p>
+                  <ul>
+                    <li><Link href="/publications#denzler-hao-manion-hisey-oneill-2027-ai-help-seeking">The Professor or &lsquo;Chat&rsquo;? How BME Students Seek Academic Help When AI is Always Available (ASEE 2027, under review)</Link></li>
+                  </ul>
                 </>
               }
             />
