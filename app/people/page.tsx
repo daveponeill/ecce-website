@@ -133,7 +133,7 @@ export default function PeoplePage() {
             <SectionLabel>Past Members</SectionLabel>
             <PastMember
               id="johan"
-              name="Johan Tabora — Postdoctoral Research Fellow (through June 2026)"
+              name="Johan Tabora — Postdoctoral Research Fellow, 2024–2026"
               imageSrc="/images/headshots/johan-tabora.png"
               description={
                 <>
