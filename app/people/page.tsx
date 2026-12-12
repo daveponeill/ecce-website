@@ -79,6 +79,7 @@ export default function PeoplePage() {
                     <li><Link href="/publications#tabora-manion-oneill-2026-perma-v">Reliability of PERMA-V(N) (ASEE 2026)</Link></li>
                     <li><Link href="/publications#tabora-manion-oneill-2026-wellbeing-identity">Similar on Paper, Different in Practice (ASEE 2026)</Link></li>
                     <li><Link href="/publications#manion-tabora-oneill-2026-interview-prompts">Comparing Broad and Focused Interview Prompts (ASEE 2026)</Link></li>
+                    <li><Link href="/publications#denzler-hao-manion-hisey-oneill-2027-ai-help-seeking">The Professor or &lsquo;Chat&rsquo;? How BME Students Seek Academic Help When AI is Always Available (ASEE 2027, under review)</Link></li>
                     <li><Link href="/publications#manion-denzler-strong-oneill-2025-office-hours">Post-Pandemic Motivations and Barriers for Office Hours (ASEE 2025) 🏆</Link></li>
                   </ul>
                 </>
@@ -132,7 +133,7 @@ export default function PeoplePage() {
             <SectionLabel>Past Members</SectionLabel>
             <PastMember
               id="johan"
-              name="Johan Tabora — Postdoctoral Research Fellow"
+              name="Johan Tabora — Postdoctoral Research Fellow (through June 2026)"
               imageSrc="/images/headshots/johan-tabora.png"
               description={
                 <>
