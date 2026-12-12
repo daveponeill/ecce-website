@@ -116,4 +116,19 @@ export const news: NewsEntry[] = [
       },
     ],
   },
+  {
+    id: 'asee-bed-teaching-award-2023',
+    date: '2023-07-01',
+    kind: 'Award',
+    title: 'David O\u2019Neill wins the ASEE Biomedical Engineering Division Teaching Award',
+    summary:
+      'The ASEE Biomedical Engineering Division named David O\u2019Neill the recipient of its 2023 Biomedical Engineering Teaching Award, announced in the division\u2019s newsletter just after the 2023 ASEE Annual Conference.',
+    links: [
+      {
+        label: 'ASEE BED Newsletter',
+        title: 'July 1, 2023 issue: 2023 BED Award Winners',
+        href: 'https://sites.asee.org/bed/wp-content/uploads/sites/24/2023/07/July-1-Newsletter.pdf',
+      },
+    ],
+  },
 ]
