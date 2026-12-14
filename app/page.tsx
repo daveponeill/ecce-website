@@ -4,6 +4,7 @@ import FundingStrip from '@/components/sections/FundingStrip'
 import PeoplePreviewCard from '@/components/sections/PeoplePreviewCard'
 import SectionLabel from '@/components/primitives/SectionLabel'
 import Button from '@/components/primitives/Button'
+import { THEMES } from '@/data/themes'
 
 const EngineeringIdentityIcon = () => (
   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -72,27 +73,27 @@ export default function Home() {
           <div className="research-grid">
             <ResearchCard
               icon={<EngineeringIdentityIcon />}
-              title="Engineering Identity"
-              description="How do engineers and researchers come to see themselves as such? We study identity formation across career stages — from undergraduates to faculty mentors."
-              href="/research#identity"
+              title={THEMES.identity.title}
+              description={THEMES.identity.long}
+              href={THEMES.identity.href}
             />
             <ResearchCard
               icon={<DoctoralWellbeingIcon />}
-              title="Doctoral Wellbeing"
-              description="Qualifying exams are among the most consequential and stressful doctoral milestones. We study how wellbeing and identity interact across this critical transition."
-              href="/research#wellbeing"
+              title={THEMES.wellbeing.title}
+              description={THEMES.wellbeing.long}
+              href={THEMES.wellbeing.href}
             />
             <ResearchCard
               icon={<MentorshipCultureIcon />}
-              title="Mentorship & Culture"
-              description="How do faculty identities shape graduate mentoring? We examine the professional self-perceptions mentors bring — and how those perceptions affect the students they guide."
-              href="/research#mentorship"
+              title={THEMES.mentorship.title}
+              description={THEMES.mentorship.long}
+              href={THEMES.mentorship.href}
             />
             <ResearchCard
               icon={<AssessmentPracticeIcon />}
-              title="Assessment Practice"
-              description="What do office hours, cheat sheets, and peer review reveal about learning? We study assessment practices that are equitable, transparent, and genuinely effective."
-              href="/research#assessment"
+              title={THEMES.assessment.title}
+              description={THEMES.assessment.long}
+              href={THEMES.assessment.href}
             />
           </div>
         </div>
