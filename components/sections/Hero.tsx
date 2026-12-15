@@ -1,4 +1,5 @@
 import Button from '@/components/primitives/Button'
+import HeroTiles from '@/components/sections/HeroTiles'
 import HeroScenes from '@/components/sections/HeroScenes'
 
 export default function Hero() {
@@ -12,8 +13,6 @@ export default function Hero() {
               How engineers<br />
               become <em>engineers</em>
             </h1>
-          </div>
-          <div className="hero-side">
             <p className="hero-desc">
               The ECCE group studies how engineers develop professional identity,
               how doctoral students navigate high-stakes milestones, and how
@@ -24,6 +23,9 @@ export default function Hero() {
               <Button variant="ghost" href="/people">Meet the Team</Button>
             </div>
           </div>
+
+          {/* The logo, whole: E · C · C · E. Hidden at 800px and below, where the scene band is already a 2×2 of the same four themes */}
+          <HeroTiles />
         </div>
       </div>
 
