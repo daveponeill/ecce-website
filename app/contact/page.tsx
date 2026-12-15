@@ -2,12 +2,16 @@ import type { Metadata } from 'next'
 import Image from '@/components/primitives/SiteImage'
 import PageHeader from '@/components/sections/PageHeader'
 
-export const metadata: Metadata = { title: 'Contact — ECCE' }
+export const metadata: Metadata = {
+  title: 'Contact — ECCE',
+  description:
+    'Contact details for David O\'Neill and the ECCE group, Department of Biomedical Engineering, Northwestern University.',
+}
 
 export default function ContactPage() {
   return (
     <main>
-      <PageHeader label="Get In Touch" title="Contact" />
+      <PageHeader label="Get in touch" title="Contact" />
       <section className="section section-white">
         <div className="section-inner">
           <div className="profile">

@@ -22,7 +22,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'ECCE — Engineering Cognition, Culture & Education',
   description:
-    'The ECCE group studies how engineers develop professional identity, how doctoral students navigate high-stakes milestones, and how mentorship and assessment cultures shape both.',
+    'ECCE is David O\'Neill\'s engineering education research group in Northwestern\'s Department of Biomedical Engineering. We study engineering identity, doctoral wellbeing, mentorship and assessment.',
   icons: { icon: '/ecce-website/images/LogoSquare.png' },
 }
 

@@ -7,7 +7,11 @@ import PastMember from '@/components/sections/PastMember'
 import SectionLabel from '@/components/primitives/SectionLabel'
 import SocialIcon from '@/components/primitives/SocialIcon'
 
-export const metadata: Metadata = { title: 'People — ECCE' }
+export const metadata: Metadata = {
+  title: 'People — ECCE',
+  description:
+    'The ECCE group: David O\'Neill, graduate and undergraduate researchers, collaborators and past members.',
+}
 
 export default function PeoplePage() {
   return (
@@ -32,7 +36,7 @@ export default function PeoplePage() {
               publicationsHref="/publications#engineering-education"
               bio={
                 <>
-                  <p>David read Engineering Science at Oxford (University College), earning an M.Eng. in 2008 and a D.Phil. in 2012. He completed postdoctoral work in the <Link href="https://www.dpag.ox.ac.uk/research/robbins-group">Robbins Group</Link> (Dept. of Physiology, Anatomy &amp; Genetics, Oxford), developing novel respiratory monitoring technology and computational models of blood gas transport, before joining the Department of Biomedical Engineering at Northwestern University in 2018.</p>
+                  <p>David read Engineering Science at Oxford (University College), earning an M.Eng. in 2008 and a D.Phil. in 2012. He completed postdoctoral work in the <Link href="https://www.dpag.ox.ac.uk/research/robbins-group">Robbins Group</Link> (Dept. of Physiology, Anatomy &amp; Genetics, Oxford), developing respiratory monitoring technology and computational models of blood gas transport, before joining the Department of Biomedical Engineering at Northwestern University in 2018.</p>
                   <p>His research examines engineering and research scientist identity, doctoral student wellbeing, and the cultures of mentorship and assessment that shape engineering education. He is the Associate Director of the <Link href="https://www.mccormick.northwestern.edu/research/engineering-education-research-center/">Northwestern Center for Engineering Education Research (NCEER)</Link>.</p>
                   <p>David teaches across the BME curriculum, including core courses in Fluid Mechanics, Signals and Systems, and the Senior &quot;Capstone&quot; Design Sequence. In service roles, he oversees undergraduate research, runs the Department Honors program, and manages teaching operations for the BME department.</p>
                 </>
@@ -50,7 +54,7 @@ export default function PeoplePage() {
               affiliation="McCormick School of Engineering, Northwestern University"
               bio={
                 <>
-                  <p>Delan is a PhD candidate in Biomedical Engineering at Northwestern University and a member of the ECCE group. More details to come.</p>
+                  <p>Delan is a PhD candidate in Biomedical Engineering at Northwestern University and a member of the ECCE group.</p>
                   <p>Selected publications:</p>
                   <ul>
                     <li><Link href="/publications#denzler-hao-manion-hisey-oneill-2027-ai-help-seeking">The Professor or &lsquo;Chat&rsquo;? How BME Students Seek Academic Help When AI is Always Available (ASEE 2027, under review)</Link></li>
@@ -73,7 +77,7 @@ export default function PeoplePage() {
               linkedin="https://www.linkedin.com/in/kate-manion-a1273a290/"
               bio={
                 <>
-                  <p>Kate contributes to the Office Hours project and the doctoral student engineering identity and wellbeing project. Kate is a co-author on three papers accepted to the 2026 ASEE Annual Conference.</p>
+                  <p>Kate works on the Office Hours project and the doctoral student engineering identity and wellbeing project. She co-authored three papers at the 2026 ASEE Annual Conference and is first author on one.</p>
                   <p>Selected publications:</p>
                   <ul>
                     <li><Link href="/publications#tabora-manion-oneill-2026-perma-v">Reliability of PERMA-V(N) (ASEE 2026)</Link></li>

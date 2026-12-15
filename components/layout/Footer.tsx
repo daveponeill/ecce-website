@@ -36,7 +36,7 @@ export default function Footer() {
         </nav>
       </div>
       <div className="footer-bottom">
-        <span>&copy; 2026 ECCE Lab, Northwestern University</span>
+        <span>&copy; 2026 ECCE group, Northwestern University</span>
         <span>Built with <Link href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</Link></span>
       </div>
     </footer>

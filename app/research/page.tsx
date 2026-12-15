@@ -6,6 +6,8 @@ import { type PublicationItemProps } from '@/components/primitives/PublicationIt
 
 export const metadata: Metadata = {
   title: 'Research — ECCE',
+  description:
+    'Four projects: faculty identity and graduate mentoring, doctoral wellbeing at the qualifying exam, testing aids in engineering assessment, and office hours.',
 }
 
 const identityPubs: PublicationItemProps[] = [
@@ -135,7 +137,7 @@ export default function ResearchPage() {
       <PageHeader
         label="What we study"
         title="Research"
-        description="Our projects sit at the intersection of identity, culture, and practice — from how individuals come to see themselves as engineers and researchers, to the institutional conditions that shape mentorship, assessment, and wellbeing."
+        description="Four projects: faculty identity and graduate mentoring, doctoral wellbeing at the qualifying exam, testing aids in engineering assessment, and office hours."
       />
 
       <section className="section section-white" id="identity">
@@ -146,8 +148,7 @@ export default function ResearchPage() {
             title="Engineering & Science Identity in Graduate Mentorship"
             description={
               <>
-                <p>How do engineering faculty understand their own identities as engineers and scientists — and how do those self-perceptions shape the way they mentor graduate students?</p>
-                <p>This project focuses on BME and MechE faculty at Northwestern, examining the relationship between faculty members&apos; professional identities and the mentoring relationships they build with their graduate students.</p>
+                                <p>The project studies BME and MechE faculty at Northwestern and asks how their identities as engineers and scientists relate to the way they mentor graduate students.</p>
               </>
             }
             publications={identityPubs}
@@ -163,8 +164,8 @@ export default function ResearchPage() {
             title="Doctoral Wellbeing & Identity at the Qualifying Exam"
             description={
               <>
-                <p>Qualifying examinations are among the most consequential and stressful milestones in doctoral education. This project uses longitudinal qualitative methods and the PERMA-V(N) wellbeing framework to understand how BME doctoral students experience qualifying exams.</p>
-                <p>We are particularly interested in how wellbeing and engineering identity interact across this high-stakes transition, and what that interaction can tell us about supporting doctoral students more effectively.</p>
+                <p>This project uses longitudinal qualitative methods and the PERMA-V(N) wellbeing framework to understand how BME doctoral students experience qualifying exams.</p>
+                <p>We look at how wellbeing and engineering identity interact around the exam, and what that suggests for supporting doctoral students.</p>
               </>
             }
             publications={wellbeingPubs}
@@ -180,8 +181,7 @@ export default function ResearchPage() {
             title="Testing Aids in Engineering Assessment"
             description={
               <>
-                <p>What do students put on authorized reference sheets, and what does that reveal about how they understand course material?</p>
-                <p>This project develops robust methods for evaluating the quality and strategic use of testing aids in undergraduate engineering courses — treating cheat sheets and reference sheets as a window into how students organize and prioritize knowledge.</p>
+                                <p>This project develops methods for rating the quality and strategic use of testing aids in undergraduate engineering courses, and reads cheat sheets and reference sheets as evidence of how students organize and prioritize knowledge.</p>
               </>
             }
             publications={assessmentPubs}
@@ -197,8 +197,7 @@ export default function ResearchPage() {
             title="Office Hours: Barriers, Motivations & Inclusive Practice"
             description={
               <>
-                <p>Office hours are an underutilized resource. This project investigates why students do and don&apos;t attend, and what instructional practices make office hours more equitable and effective.</p>
-                <p>By understanding the barriers students face and the motivations that bring them through the door, we aim to identify practices that make office hours a genuinely useful part of the learning experience for all students.</p>
+                <p>This project asks why students do and don&apos;t attend office hours, and which instructional practices make them more equitable and effective.</p>
               </>
             }
             publications={officeHoursPubs}
@@ -217,7 +216,7 @@ export default function ResearchPage() {
             </div>
             <div className="r-card">
               <h3>Students</h3>
-              <p>We welcome engagement from current Northwestern undergraduate and graduate students across all active projects. We are flexible with time commitment and welcome students who bring their own research questions.</p>
+              <p>Current Northwestern undergraduate and graduate students can join any active project, with flexible time commitment. Students with their own research questions are welcome.</p>
             </div>
           </div>
         </div>
