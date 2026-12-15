@@ -3,20 +3,23 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { THEME_ORDER, THEMES, type ThemeKey } from '@/data/themes'
+import { SCENE_ART, SceneArcs } from '@/components/sections/HeroArt'
 
 /**
- * The hero's four tiles: the logo's E · C · C · E, each tied to a research theme.
- * Clicking a tile's bubble opens a panel anchored to that tile's outer corner of
- * the 2×2, so the other two edges show the neighbouring tiles peeking out.
+ * The hero band: four scenes, one per research theme, in the order of the logo's
+ * E · C · C · E. Each scene has an icon bubble that opens a panel.
+ *
+ * Wide screens: one row edge to edge; the panel covers 90% of the scene it belongs to.
+ * Narrower screens: a 2×2 grid; the panel grows out of that scene's outer corner and covers 90% of the grid.
  *
  * The panel is a NON-MODAL <dialog> opened with show() (not the top layer): it must
- * scroll with the page and sit exactly over the grid. Native <dialog> doesn't close
+ * scroll with the page and sit exactly over the band. Native <dialog> doesn't close
  * on Esc or outside-click when non-modal, so those are handled here.
  */
 
 const E_BARS = 'M13 18H287M13 172H287M13 326H287'
 const C_BRACKET = 'M287 18H60Q13 18 13 65V279Q13 326 60 326H287'
-const TILE_PATH: Record<ThemeKey, string> = {
+const GLYPH_PATH: Record<ThemeKey, string> = {
   identity: E_BARS,
   wellbeing: C_BRACKET,
   mentorship: C_BRACKET,
@@ -62,7 +65,7 @@ const ICONS: Record<ThemeKey, ReactNode> = {
 
 type Pending = { kind: 'bubble'; key: ThemeKey } | { kind: 'dot'; id: string } | null
 
-export default function HeroTiles() {
+export default function HeroScenes() {
   const [open, setOpen] = useState<ThemeKey | null>(null)
   const dialogs = useRef<Partial<Record<ThemeKey, HTMLDialogElement | null>>>({})
   const bubbles = useRef<Partial<Record<ThemeKey, HTMLButtonElement | null>>>({})
@@ -125,15 +128,26 @@ export default function HeroTiles() {
   }
 
   return (
-    <div className="hero-tiles" data-open={open ?? undefined}>
+    <div className="hero-scenes" data-open={open ?? undefined}>
       {THEME_ORDER.map((k, i) => {
         const t = THEMES[k]
         return (
-          <div key={k} className={`hero-tile hero-tile--${t.tile}`} style={{ '--i': i } as CSSProperties}>
-            <svg viewBox="0 0 300 340" aria-hidden="true" focusable="false">
-              <path d={TILE_PATH[k]} />
+          <div
+            key={k}
+            className={`hero-scene hero-scene--${t.tile}`}
+            data-active={open === k ? '' : undefined}
+            style={{ '--i': i } as CSSProperties}
+          >
+            <svg className="hero-scene-art" viewBox="0 0 360 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+              {SCENE_ART[k]}
             </svg>
-            <span className="hero-tile-label">{t.word}</span>
+            <div className="hero-scene-cap">
+              <svg viewBox="0 0 300 340" aria-hidden="true" focusable="false">
+                <path d={GLYPH_PATH[k]} />
+              </svg>
+              <b>{t.word}</b>
+              <span>{t.caption}</span>
+            </div>
             <button
               type="button"
               className="hero-bubble"
@@ -152,11 +166,14 @@ export default function HeroTiles() {
         )
       })}
 
-      {THEME_ORDER.map((k) => {
+      <SceneArcs />
+
+      {THEME_ORDER.map((k, i) => {
         const t = THEMES[k]
         return (
           <dialog
             key={k}
+            style={{ '--i': i } as CSSProperties}
             id={`hero-panel-${k}`}
             className={`hero-panel hero-panel--${t.tile}`}
             aria-labelledby={`hero-panel-${k}-title`}
@@ -176,8 +193,7 @@ export default function HeroTiles() {
             <p className="hero-panel-word">{t.word}</p>
             <h2 id={`hero-panel-${k}-title`}>{t.title}</h2>
             <p className="hero-panel-desc">
-              <span className="d-long">{t.long}</span>
-              <span className="d-short">{t.short}</span>
+              {t.short}
             </p>
             <div className="hero-panel-foot">
               <Link href={t.href} className="hero-panel-cta">Explore →</Link>
