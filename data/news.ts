@@ -42,7 +42,7 @@ export const news: NewsEntry[] = [
     kind: 'Award',
     title: 'David O’Neill honored with a 2026 University Teaching Award',
     summary:
-      'Northwestern named David O’Neill one of seven 2026 University Teaching Award recipients, recognizing excellence in undergraduate teaching. He holds the Charles Deering McCormick Distinguished Professor of Instruction title for a three-year term beginning in 2026–27.',
+      'Northwestern named David O’Neill one of seven 2026 University Teaching Award recipients for undergraduate teaching. He holds the Charles Deering McCormick Distinguished Professor of Instruction title for a three-year term beginning in 2026–27.',
     quote: {
       text: 'He is not merely teaching material, he is shaping how students understand themselves as engineers.',
       attribution: 'Mitra Hartmann, Chair of Biomedical Engineering',
@@ -126,9 +126,18 @@ export const news: NewsEntry[] = [
     links: [
       {
         label: 'ASEE BED Newsletter',
-        title: 'July 1, 2023 issue: 2023 BED Award Winners',
+        title: '2023 BED Award Winners (July 1, 2023 issue)',
         href: 'https://sites.asee.org/bed/wp-content/uploads/sites/24/2023/07/July-1-Newsletter.pdf',
       },
     ],
   },
 ]
+
+/** Newest first. Used by the News page and the home-page preview. */
+export const sortedNews = (): NewsEntry[] =>
+  [...news].sort((a, b) => b.date.localeCompare(a.date))
+
+/** 'Fall 2026' style label if given, otherwise 'April 30, 2026'. */
+export const newsDateText = (e: NewsEntry): string =>
+  e.dateLabel ??
+  new Date(`${e.date}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })

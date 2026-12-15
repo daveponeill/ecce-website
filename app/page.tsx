@@ -2,9 +2,22 @@ import Hero from '@/components/sections/Hero'
 import ResearchCard from '@/components/sections/ResearchCard'
 import FundingStrip from '@/components/sections/FundingStrip'
 import PeoplePreviewCard from '@/components/sections/PeoplePreviewCard'
+import NewsCard from '@/components/sections/NewsCard'
+import PublicationItem from '@/components/primitives/PublicationItem'
 import SectionLabel from '@/components/primitives/SectionLabel'
 import Button from '@/components/primitives/Button'
 import { THEMES } from '@/data/themes'
+import { sortedNews } from '@/data/news'
+import { engineeringEducationPubs, otherPubs } from '@/data/publications'
+
+const allPubs = [...engineeringEducationPubs, ...otherPubs]
+// Newest published work: skip anything still under review, keep list order within a year.
+const recentPubs = allPubs
+  .filter((p) => !p.venue.includes('under review'))
+  .sort((a, b) => b.year - a.year)
+  .slice(0, 3)
+const underReview = allPubs.filter((p) => p.venue.includes('under review')).length
+const latestNews = sortedNews().slice(0, 3)
 
 const EngineeringIdentityIcon = () => (
   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -67,8 +80,7 @@ export default function Home() {
           <SectionLabel>What we study</SectionLabel>
           <h2 className="section-h">Research themes</h2>
           <p className="section-lede">
-            Questions at the intersection of identity, culture, and practice — from
-            individual development to the institutional conditions that shape it.
+            Four projects, from faculty identity in graduate mentoring to office hours.
           </p>
           <div className="research-grid">
             <ResearchCard
@@ -113,8 +125,8 @@ export default function Home() {
           <SectionLabel>The team</SectionLabel>
           <h2 className="section-h">Who we are</h2>
           <p className="section-lede">
-            A small, collaborative group drawing on engineering and science
-            education research.
+            David O&apos;Neill&apos;s research group in Northwestern BME, working with collaborators in
+            the Feinberg School of Medicine and McCormick.
           </p>
           <div className="people-grid">
             <PeoplePreviewCard
@@ -142,6 +154,56 @@ export default function Home() {
             />
           </div>
           <Button variant="ghost" href="/people">Meet the full team →</Button>
+        </div>
+      </section>
+
+      {/* Publications preview */}
+      <section className="section section-alt">
+        <div className="section-inner">
+          <SectionLabel>Our work</SectionLabel>
+          <h2 className="section-h">Recent publications</h2>
+          <p className="section-lede">
+            The full list has {allPubs.length} publications, {underReview} of them under review.
+          </p>
+          <ul className="pub-list home-pubs">
+            {recentPubs.map((pub) => (
+              <PublicationItem key={pub.id ?? pub.title} {...pub} />
+            ))}
+          </ul>
+          <Button variant="ghost" href="/publications">All publications →</Button>
+        </div>
+      </section>
+
+      {/* News preview */}
+      <section className="section section-white">
+        <div className="section-inner">
+          <SectionLabel>In the press</SectionLabel>
+          <h2 className="section-h">News</h2>
+          <p className="section-lede">Teaching awards, McCormick coverage and prizes won by capstone teams.</p>
+          <div className="news-grid">
+            {latestNews.map((entry) => (
+              <NewsCard key={entry.id} entry={entry} />
+            ))}
+          </div>
+          <Button variant="ghost" href="/news">All news →</Button>
+        </div>
+      </section>
+
+      {/* Contact band */}
+      <section className="section section-alt">
+        <div className="section-inner contact-band">
+          <div>
+            <SectionLabel>Get in touch</SectionLabel>
+            <h2 className="section-h">Questions or collaborations?</h2>
+            <p className="section-lede" style={{ marginBottom: 0 }}>
+              Northwestern students can join active projects. Collaborators and other
+              education researchers: write to David.
+            </p>
+          </div>
+          <div className="contact-band-actions">
+            <Button variant="primary" href="mailto:david.oneill@northwestern.edu">Email David</Button>
+            <Button variant="ghost" href="/contact">Contact details</Button>
+          </div>
         </div>
       </section>
     </main>

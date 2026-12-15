@@ -1,14 +1,11 @@
-import type { NewsEntry } from '@/data/news'
-
-const formatDate = (iso: string) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+import { type NewsEntry, newsDateText } from '@/data/news'
 
 export default function NewsItem({ entry }: { entry: NewsEntry }) {
   return (
     <article className="news-item" id={entry.id}>
       <p className="news-meta">
         <span className="news-kind">{entry.kind}</span>
-        <time dateTime={entry.date}>{entry.dateLabel ?? formatDate(entry.date)}</time>
+        <time dateTime={entry.date}>{newsDateText(entry)}</time>
       </p>
       <h2>{entry.title}</h2>
       <p>{entry.summary}</p>

@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
 import PageHeader from '@/components/sections/PageHeader'
 import NewsItem from '@/components/sections/NewsItem'
-import { news } from '@/data/news'
+import { sortedNews } from '@/data/news'
 
-export const metadata: Metadata = { title: 'News — ECCE' }
+export const metadata: Metadata = {
+  title: 'News — ECCE',
+  description:
+    'Teaching awards for David O\'Neill, McCormick and Northwestern coverage, and prizes won by capstone teams he advises.',
+}
 
 export default function NewsPage() {
-  const sorted = [...news].sort((a, b) => b.date.localeCompare(a.date))
+  const sorted = sortedNews()
   return (
     <main>
       <PageHeader label="In the press" title="News" />
