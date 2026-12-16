@@ -3,11 +3,12 @@ import PageHeader from '@/components/sections/PageHeader'
 import ResearchDetail from '@/components/sections/ResearchDetail'
 import SectionLabel from '@/components/primitives/SectionLabel'
 import { type PublicationItemProps } from '@/components/primitives/PublicationItem'
+import { THEMES, type Theme } from '@/data/themes'
 
 export const metadata: Metadata = {
   title: 'Research — ECCE',
   description:
-    'Four projects: faculty identity and graduate mentoring, doctoral wellbeing at the qualifying exam, testing aids in engineering assessment, and office hours.',
+    'Four projects in three themes: faculty identity and graduate mentoring; doctoral wellbeing and office hours; and testing aids in engineering courses.',
 }
 
 const identityPubs: PublicationItemProps[] = [
@@ -131,24 +132,36 @@ const officeHoursPubs: PublicationItemProps[] = [
   },
 ]
 
+function ThemeHeader({ theme }: { theme: Theme }) {
+  return (
+    <>
+      <SectionLabel>{theme.word}</SectionLabel>
+      <h2 className="section-h">{theme.title}</h2>
+      <p className="section-lede">{theme.short}</p>
+    </>
+  )
+}
+
 export default function ResearchPage() {
   return (
     <main>
       <PageHeader
         label="What we study"
         title="Research"
-        description="Four projects: faculty identity and graduate mentoring, doctoral wellbeing at the qualifying exam, testing aids in engineering assessment, and office hours."
+        description="Four projects in three themes: faculty identity and graduate mentoring; doctoral wellbeing and office hours; and testing aids in engineering courses."
       />
 
-      <section className="section section-white" id="identity">
+      <section className="section section-white" id="cognition">
         <div className="section-inner">
+          <ThemeHeader theme={THEMES.cognition} />
           <ResearchDetail
+            id="identity"
             status="nsf-active"
             statusLabel="NSF Funded · Award #2306239 · $199,982 · 2023–2026"
             title="Engineering & Science Identity in Graduate Mentorship"
             description={
               <>
-                                <p>The project studies BME and MechE faculty at Northwestern and asks how their identities as engineers and scientists relate to the way they mentor graduate students.</p>
+                <p>The project studies BME and MechE faculty at Northwestern and asks how their identities as engineers and scientists relate to the way they mentor graduate students.</p>
               </>
             }
             publications={identityPubs}
@@ -156,9 +169,11 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <section className="section section-alt" id="wellbeing">
+      <section className="section section-alt" id="culture">
         <div className="section-inner">
+          <ThemeHeader theme={THEMES.culture} />
           <ResearchDetail
+            id="wellbeing"
             status="nsf-pending"
             statusLabel="Pending NSF Funding"
             title="Doctoral Wellbeing & Identity at the Qualifying Exam"
@@ -170,28 +185,8 @@ export default function ResearchPage() {
             }
             publications={wellbeingPubs}
           />
-        </div>
-      </section>
-
-      <section className="section section-white" id="assessment">
-        <div className="section-inner">
           <ResearchDetail
-            status="internal"
-            statusLabel="Internal Funding · URAP"
-            title="Testing Aids in Engineering Assessment"
-            description={
-              <>
-                                <p>This project develops methods for rating the quality and strategic use of testing aids in undergraduate engineering courses, and reads cheat sheets and reference sheets as evidence of how students organize and prioritize knowledge.</p>
-              </>
-            }
-            publications={assessmentPubs}
-          />
-        </div>
-      </section>
-
-      <section className="section section-alt" id="mentorship">
-        <div className="section-inner">
-          <ResearchDetail
+            id="office-hours"
             status="internal"
             statusLabel="Internal Funding · URAP, Murphy Society"
             title="Office Hours: Barriers, Motivations & Inclusive Practice"
@@ -205,7 +200,28 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <section className="section section-white" id="opportunities">
+      <section className="section section-white" id="education">
+        <div className="section-inner">
+          <ThemeHeader theme={THEMES.education} />
+          <ResearchDetail
+            id="testing-aids"
+            status="internal"
+            statusLabel="Internal Funding · URAP"
+            title="Testing Aids in Engineering Assessment"
+            description={
+              <>
+                <p>This project develops methods for rating the quality and strategic use of testing aids in undergraduate engineering courses, and reads cheat sheets and reference sheets as evidence of how students organize and prioritize knowledge.</p>
+              </>
+            }
+            publications={assessmentPubs}
+          />
+          <p className="also-in">
+            Also part of this theme: <a href="#office-hours">Office Hours: Barriers, Motivations &amp; Inclusive Practice</a>, listed under {THEMES.culture.title}.
+          </p>
+        </div>
+      </section>
+
+      <section className="section section-alt" id="opportunities">
         <div className="section-inner">
           <SectionLabel>Get involved</SectionLabel>
           <h2 className="section-h">Opportunities</h2>

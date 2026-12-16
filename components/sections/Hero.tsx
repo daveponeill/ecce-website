@@ -24,7 +24,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* The logo, whole: E · C · C · E. Hidden at 800px and below, where the scene band is already a 2×2 of the same four themes */}
+          {/* The logo, whole: E · C · C · E. Hidden below 1280px, where the scene band is already a 2×2 of the same four themes */}
           <HeroTiles />
         </div>
       </div>

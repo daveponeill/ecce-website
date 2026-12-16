@@ -4,6 +4,7 @@ import PublicationItem, { type PublicationItemProps } from '@/components/primiti
 type StatusVariant = 'nsf-active' | 'nsf-pending' | 'internal'
 
 interface ResearchDetailProps {
+  id?: string
   status: StatusVariant
   statusLabel: string
   title: string
@@ -12,6 +13,7 @@ interface ResearchDetailProps {
 }
 
 export default function ResearchDetail({
+  id,
   status,
   statusLabel,
   title,
@@ -19,9 +21,9 @@ export default function ResearchDetail({
   publications,
 }: ResearchDetailProps) {
   return (
-    <div className="research-detail">
+    <div className="research-detail" id={id}>
       <StatusPill variant={status}>{statusLabel}</StatusPill>
-      <h2>{title}</h2>
+      <h3>{title}</h3>
       <div>{description}</div>
       {publications && publications.length > 0 && (
         <details className="pub-expander">

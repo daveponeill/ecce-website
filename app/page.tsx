@@ -6,7 +6,7 @@ import NewsCard from '@/components/sections/NewsCard'
 import PublicationItem from '@/components/primitives/PublicationItem'
 import SectionLabel from '@/components/primitives/SectionLabel'
 import Button from '@/components/primitives/Button'
-import { THEMES } from '@/data/themes'
+import { THEMES, THEME_ORDER, type ThemeKey } from '@/data/themes'
 import { sortedNews } from '@/data/news'
 import { engineeringEducationPubs, otherPubs } from '@/data/publications'
 
@@ -19,9 +19,9 @@ const recentPubs = allPubs
 const underReview = allPubs.filter((p) => p.venue.includes('under review')).length
 const latestNews = sortedNews().slice(0, 3)
 
-const EngineeringIdentityIcon = () => (
+const CognitionIcon = () => (
   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect width="48" height="48" rx="10" fill="#EAE0F5"/>
+    <rect width="48" height="48" rx="10" fill="#E0EFE8"/>
     <circle cx="24" cy="18" r="8" fill="#7B4FA6"/>
     <path d="M10 42 Q10 30 24 30 Q38 30 38 42" fill="#7B4FA6"/>
     <polygon points="24,4 25.8,10 32,10 27,13.8 29,20 24,16.2 19,20 21,13.8 16,10 22.2,10"
@@ -29,19 +29,7 @@ const EngineeringIdentityIcon = () => (
   </svg>
 )
 
-const DoctoralWellbeingIcon = () => (
-  <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect width="48" height="48" rx="10" fill="#E0EFE8"/>
-    <path d="M16 22 Q16 15 22 17 Q24 18 24 20 Q24 18 26 17 Q32 15 32 22 Q32 29 24 35 Q16 29 16 22Z"
-          fill="#2E7D6B"/>
-    <polyline points="10,39 17,33 25,36 38,25"
-              fill="none" stroke="#4E2A84" strokeWidth="2.5"
-              strokeLinecap="round" strokeLinejoin="round"/>
-    <circle cx="38" cy="25" r="3" fill="#4E2A84"/>
-  </svg>
-)
-
-const MentorshipCultureIcon = () => (
+const CultureIcon = () => (
   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect width="48" height="48" rx="10" fill="#FBF3E0"/>
     <circle cx="16" cy="18" r="6" fill="#4E2A84"/>
@@ -54,18 +42,23 @@ const MentorshipCultureIcon = () => (
   </svg>
 )
 
-const AssessmentPracticeIcon = () => (
+const EducationIcon = () => (
   <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect width="48" height="48" rx="10" fill="#EAE0F5"/>
-    <rect x="12" y="8" width="24" height="32" rx="5" fill="white" stroke="#C8BEE0" strokeWidth="1.5"/>
-    <rect x="16" y="14" width="16" height="3" rx="1.5" fill="#E2DDD6"/>
-    <rect x="16" y="20" width="16" height="3" rx="1.5" fill="#E2DDD6"/>
-    <rect x="16" y="26" width="10" height="3" rx="1.5" fill="#E2DDD6"/>
-    <polyline points="16,34 20,38 28,30"
-              fill="none" stroke="#2E7D6B" strokeWidth="2.5"
-              strokeLinecap="round" strokeLinejoin="round"/>
+    <rect width="48" height="48" rx="10" fill="#F0EDE4"/>
+    <path d="M24 13 Q16 8 7 10 V35 Q16 33 24 38 Q32 33 41 35 V10 Q32 8 24 13Z"
+          fill="white" stroke="#C8BEE0" strokeWidth="1.5" strokeLinejoin="round"/>
+    <path d="M24 13 V38" stroke="#C8BEE0" strokeWidth="1.5"/>
+    <path d="M12 17 Q17 16 20 18 M12 23 Q17 22 20 24 M12 29 Q16 28 19 29 M28 18 Q31 16 36 17 M28 24 Q31 22 36 23"
+          fill="none" stroke="#E2DDD6" strokeWidth="2.5" strokeLinecap="round"/>
+    <path d="M28 29 Q31 28 36 29" fill="none" stroke="#2E7D6B" strokeWidth="2.5" strokeLinecap="round"/>
   </svg>
 )
+
+const THEME_CARD_ICON: Record<ThemeKey, React.ReactNode> = {
+  cognition: <CognitionIcon />,
+  culture: <CultureIcon />,
+  education: <EducationIcon />,
+}
 
 export default function Home() {
   return (
@@ -80,33 +73,18 @@ export default function Home() {
           <SectionLabel>What we study</SectionLabel>
           <h2 className="section-h">Research themes</h2>
           <p className="section-lede">
-            Four projects, from faculty identity in graduate mentoring to office hours.
+            Four projects in three themes, from faculty identity in graduate mentoring to office hours.
           </p>
           <div className="research-grid">
-            <ResearchCard
-              icon={<EngineeringIdentityIcon />}
-              title={THEMES.identity.title}
-              description={THEMES.identity.long}
-              href={THEMES.identity.href}
-            />
-            <ResearchCard
-              icon={<DoctoralWellbeingIcon />}
-              title={THEMES.wellbeing.title}
-              description={THEMES.wellbeing.long}
-              href={THEMES.wellbeing.href}
-            />
-            <ResearchCard
-              icon={<MentorshipCultureIcon />}
-              title={THEMES.mentorship.title}
-              description={THEMES.mentorship.long}
-              href={THEMES.mentorship.href}
-            />
-            <ResearchCard
-              icon={<AssessmentPracticeIcon />}
-              title={THEMES.assessment.title}
-              description={THEMES.assessment.long}
-              href={THEMES.assessment.href}
-            />
+            {THEME_ORDER.map((k) => (
+              <ResearchCard
+                key={k}
+                icon={THEME_CARD_ICON[k]}
+                title={THEMES[k].title}
+                description={THEMES[k].long}
+                href={THEMES[k].href}
+              />
+            ))}
           </div>
         </div>
       </section>

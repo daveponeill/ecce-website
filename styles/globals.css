@@ -278,7 +278,6 @@ body > nav {
 }
 .hero-panel[open] { display: flex; flex-direction: column; }   /* scoped to [open]: never override the closed state */
 /* narrow layout: each panel grows out of its own outer corner of the 2×2 */
-.hero-panel--engineering { left: 0;  top: 0;    transform-origin: top left; }
 .hero-panel--cognition   { right: 0; top: 0;    transform-origin: top right; }
 .hero-panel--culture     { left: 0;  bottom: 0; transform-origin: bottom left; }
 .hero-panel--education   { right: 0; bottom: 0; transform-origin: bottom right; }
@@ -754,11 +753,13 @@ footer {
 .research-detail {
   padding-top: clamp(1rem, 3vw, 1.5rem);
 }
+/* anchors land below the sticky nav */
+.research-detail[id], section[id] { scroll-margin-top: 5rem; }
 .research-detail + .research-detail {
   border-top: 1px solid var(--rule);
   margin-top: clamp(2rem, 5vw, 3rem);
 }
-.research-detail h2 {
+.research-detail h3 {
   font-family: var(--serif);
   font-size: clamp(1.5rem, 3vw, 2rem);
   margin-bottom: 0.6rem;
@@ -767,6 +768,14 @@ footer {
   color: var(--ink-soft);
   max-width: 68ch;
   margin-bottom: 1rem;
+}
+.also-in {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  max-width: 68ch;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
 }
 
 /* ── Profile blocks (people page) ── */
@@ -938,10 +947,12 @@ footer {
 .social-icon svg { width: 100%; height: 100%; fill: currentColor; }
 
 /* ── Responsive ── */
+@media (max-width: 1279.98px) {   /* not 1279px: a fractional viewport width would fall between this query and min-width: 1280px */
+  .hero-tiles { display: none; }   /* below the one-row layout the scene band is already a 2×2 of the same four themes */
+}
 @media (max-width: 800px) {
   .hero { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .hero-text { max-width: none; }
-  .hero-tiles { display: none; }
 }
 @media (max-width: 720px) {
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }

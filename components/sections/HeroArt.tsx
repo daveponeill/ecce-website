@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { ThemeKey } from '@/data/themes'
+import type { TileKey } from '@/data/themes'
 
 /**
  * Illustrations for the four hero scenes. Each is drawn in a 360 × 360 box
@@ -186,11 +186,11 @@ function Education() {
   )
 }
 
-export const SCENE_ART: Record<ThemeKey, ReactNode> = {
-  identity: <Engineering />,
-  wellbeing: <Cognition />,
-  mentorship: <Culture />,
-  assessment: <Education />,
+export const SCENE_ART: Record<TileKey, ReactNode> = {
+  engineering: <Engineering />,
+  cognition: <Cognition />,
+  culture: <Culture />,
+  education: <Education />,
 }
 
 /**

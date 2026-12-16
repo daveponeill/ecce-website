@@ -2,12 +2,14 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { THEME_ORDER, THEMES, type ThemeKey } from '@/data/themes'
+import { THEME_ORDER, THEMES, TILE_ORDER, tileOf, type ThemeKey } from '@/data/themes'
 import { SCENE_ART, SceneArcs } from '@/components/sections/HeroArt'
+import { GLYPH_PATH, ICONS } from '@/components/sections/heroShared'
 
 /**
- * The hero band: four scenes, one per research theme, in the order of the logo's
- * E · C · C · E. Each scene has an icon bubble that opens a panel.
+ * The hero band: four scenes in the order of the logo's E · C · C · E. Cognition, Culture and
+ * Education each have an icon bubble that opens a panel; Engineering is the setting, so its
+ * scene has no bubble and no panel.
  *
  * Wide screens: one row edge to edge; the panel covers 90% of the scene it belongs to.
  * Narrower screens: a 2×2 grid; the panel grows out of that scene's outer corner and covers 90% of the grid.
@@ -16,52 +18,6 @@ import { SCENE_ART, SceneArcs } from '@/components/sections/HeroArt'
  * scroll with the page and sit exactly over the band. Native <dialog> doesn't close
  * on Esc or outside-click when non-modal, so those are handled here.
  */
-
-const E_BARS = 'M13 18H287M13 172H287M13 326H287'
-const C_BRACKET = 'M287 18H60Q13 18 13 65V279Q13 326 60 326H287'
-const GLYPH_PATH: Record<ThemeKey, string> = {
-  identity: E_BARS,
-  wellbeing: C_BRACKET,
-  mentorship: C_BRACKET,
-  assessment: E_BARS,
-}
-
-// Icons match the Research cards (no rounded-rect background).
-const ICONS: Record<ThemeKey, ReactNode> = {
-  identity: (
-    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <circle cx="24" cy="19" r="8" fill="#7B4FA6" />
-      <path d="M10 43 Q10 31 24 31 Q38 31 38 43" fill="#7B4FA6" />
-      <polygon points="24,3 25.8,9 32,9 27,12.8 29,19 24,15.2 19,19 21,12.8 16,9 22.2,9" fill="#C07C1A" />
-    </svg>
-  ),
-  wellbeing: (
-    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <path d="M16 22 Q16 15 22 17 Q24 18 24 20 Q24 18 26 17 Q32 15 32 22 Q32 29 24 35 Q16 29 16 22Z" fill="#2E7D6B" />
-      <polyline points="10,40 17,34 25,37 38,26" fill="none" stroke="#4E2A84" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="38" cy="26" r="3" fill="#4E2A84" />
-    </svg>
-  ),
-  mentorship: (
-    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <circle cx="16" cy="19" r="6" fill="#4E2A84" />
-      <path d="M8 39 Q8 30 16 30 Q24 30 24 39" fill="#4E2A84" />
-      <circle cx="32" cy="19" r="6" fill="#2E7D6B" />
-      <path d="M24 39 Q24 30 32 30 Q40 30 40 39" fill="#2E7D6B" />
-      <path d="M19 14 Q24 7 29 14" fill="none" stroke="#C07C1A" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="24" cy="8" r="3.5" fill="#C07C1A" />
-    </svg>
-  ),
-  assessment: (
-    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <rect x="12" y="7" width="24" height="34" rx="5" fill="#fff" stroke="#8F84B0" strokeWidth="2" />
-      <rect x="16" y="13" width="16" height="3" rx="1.5" fill="#B9B2C8" />
-      <rect x="16" y="19" width="16" height="3" rx="1.5" fill="#B9B2C8" />
-      <rect x="16" y="25" width="10" height="3" rx="1.5" fill="#B9B2C8" />
-      <polyline points="16,34 20,38 28,30" fill="none" stroke="#2E7D6B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-}
 
 type Pending = { kind: 'bubble'; key: ThemeKey } | { kind: 'dot'; id: string } | null
 
@@ -129,12 +85,13 @@ export default function HeroScenes() {
 
   return (
     <div className="hero-scenes" data-open={open ?? undefined}>
-      {THEME_ORDER.map((k, i) => {
-        const t = THEMES[k]
+      {TILE_ORDER.map((k, i) => {
+        const t = tileOf(k)
+        const theme = k === 'engineering' ? null : THEMES[k]
         return (
           <div
             key={k}
-            className={`hero-scene hero-scene--${t.tile}`}
+            className={`hero-scene hero-scene--${k}`}
             data-active={open === k ? '' : undefined}
             style={{ '--i': i } as CSSProperties}
           >
@@ -148,34 +105,36 @@ export default function HeroScenes() {
               <b>{t.word}</b>
               <span>{t.caption}</span>
             </div>
-            <button
-              type="button"
-              className="hero-bubble"
-              ref={(el) => {
-                bubbles.current[k] = el
-              }}
-              aria-label={`${t.title}: learn more`}
-              aria-haspopup="dialog"
-              aria-expanded={open === k}
-              aria-controls={`hero-panel-${k}`}
-              onClick={() => setOpen(k)}
-            >
-              {ICONS[k]}
-            </button>
+            {theme && (
+              <button
+                type="button"
+                className="hero-bubble"
+                ref={(el) => {
+                  bubbles.current[theme.key] = el
+                }}
+                aria-label={`${theme.title}: learn more`}
+                aria-haspopup="dialog"
+                aria-expanded={open === theme.key}
+                aria-controls={`hero-panel-${theme.key}`}
+                onClick={() => setOpen(theme.key)}
+              >
+                {ICONS[theme.key]}
+              </button>
+            )}
           </div>
         )
       })}
 
       <SceneArcs />
 
-      {THEME_ORDER.map((k, i) => {
+      {THEME_ORDER.map((k) => {
         const t = THEMES[k]
         return (
           <dialog
             key={k}
-            style={{ '--i': i } as CSSProperties}
+            style={{ '--i': TILE_ORDER.indexOf(k) } as CSSProperties}
             id={`hero-panel-${k}`}
-            className={`hero-panel hero-panel--${t.tile}`}
+            className={`hero-panel hero-panel--${k}`}
             aria-labelledby={`hero-panel-${k}-title`}
             ref={(el) => {
               dialogs.current[k] = el
