@@ -120,7 +120,8 @@ export default function PeoplePage() {
               />
               <CollaboratorItem
                 name="Ilya Mikhelson"
-                affiliation="Dept. of Electrical and Computer Engineering, Northwestern University"
+                affiliation="Electrical and Computer Engineering, McCormick School of Engineering"
+                imageSrc="/images/headshots/ilya-mikhelson.jpg"
                 href="https://www.mccormick.northwestern.edu/research-faculty/directory/profiles/mikhelson-ilya.html"
               />
               <CollaboratorItem
