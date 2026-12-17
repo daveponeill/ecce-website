@@ -119,6 +119,11 @@ export default function PeoplePage() {
                 href="https://www.mccormick.northwestern.edu/research-faculty/directory/profiles/ankeny-casey.html"
               />
               <CollaboratorItem
+                name="Ilya Mikhelson"
+                affiliation="Dept. of Electrical and Computer Engineering, Northwestern University"
+                href="https://www.mccormick.northwestern.edu/research-faculty/directory/profiles/mikhelson-ilya.html"
+              />
+              <CollaboratorItem
                 name="Rick McGee"
                 affiliation="Feinberg School of Medicine, Northwestern University"
                 imageSrc="/images/headshots/rick-mcgee.jpeg"
